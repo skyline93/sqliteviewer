@@ -1,0 +1,86 @@
+{
+  "app": {
+    "name": "sqliteviewer"
+  },
+  "nav": {
+    "diagram": "關係圖",
+    "schema": "表結構",
+    "query": "資料查詢"
+  },
+  "header": {
+    "selectDatabase": "選擇資料庫",
+    "toggleTheme": "切換主題",
+    "language": "語言"
+  },
+  "language": {
+    "en": "English",
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "ja": "日本語"
+  },
+  "sidebar": {
+    "searchPlaceholder": "搜尋表…",
+    "noTablesMatch": "沒有符合的表",
+    "view": "檢視",
+    "collapse": "收起側欄",
+    "expand": "展開側欄",
+    "pin": "釘住側欄",
+    "unpin": "取消釘住"
+  },
+  "connection": {
+    "title": "無法連線至資料庫",
+    "hint": "請確認檢視器已啟動，且資料庫路徑正確。",
+    "retry": "重試",
+    "loadingSchema": "正在載入資料庫結構…"
+  },
+  "inspector": {
+    "title": "SQL 查詢",
+    "emptyState": "從側邊欄選擇表，或在關係圖上按兩下表以開始查詢。",
+    "run": "執行",
+    "runHint": "上限 {{limit}} · Ctrl+Enter"
+  },
+  "schema": {
+    "selectTable": "從側邊欄選擇表以檢視其結構",
+    "loadingFor": "正在載入 {{table}} 的結構…",
+    "column": "欄",
+    "type": "類型",
+    "constraints": "約束",
+    "default": "預設值",
+    "primaryKey": "主鍵",
+    "notNull": "非空",
+    "nullValue": "空值",
+    "foreignKeys": "外鍵",
+    "onDeleteUpdate": "刪除時 {{onDelete}} · 更新時 {{onUpdate}}"
+  },
+  "er": {
+    "noData": "暫無關係圖資料。",
+    "stats": "{{tables}} 張表 · {{relationships}} 個關係",
+    "foreignKeysOnly": "僅顯示已宣告的外鍵關係",
+    "largeSchema": "表較多，版面配置可能需要一些時間",
+    "reLayout": "重新配置"
+  },
+  "query": {
+    "runToSeeResults": "執行查詢以檢視結果",
+    "noColumns": "查詢未傳回任何欄",
+    "rowCount_one": "{{count}} 列",
+    "rowCount_other": "{{count}} 列",
+    "truncated": "（已截斷）",
+    "executionMs": "{{ms}} 毫秒",
+    "noRows": "未傳回任何列",
+    "nullValue": "空值"
+  },
+  "errors": {
+    "unknown": "發生錯誤，請重試。",
+    "databaseNotFound": "找不到資料庫檔案。",
+    "databaseLocked": "資料庫正被其他程序占用。",
+    "databaseCorrupt": "資料庫檔案可能已損壞。",
+    "noDatabaseSelected": "未選擇資料庫。",
+    "sqlEmpty": "請先輸入 SQL 陳述式再執行。",
+    "readOnlySqlOnly": "僅允許唯讀查詢（SELECT、WITH、PRAGMA、EXPLAIN）。",
+    "queryFailed": "查詢未能完成。",
+    "invalidTableName": "無效的表名：{{name}}",
+    "tableNotFound": "找不到該表。",
+    "invalidIdentifier": "無效的名稱。",
+    "connectionFailed": "無法連線至資料庫。"
+  }
+}

@@ -1,0 +1,969 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "sqliteviewer",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tables": {
+      "get": {
+        "summary": "Tables",
+        "operationId": "tables_tables_get",
+        "parameters": [
+          {
+            "name": "db_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Db Id"
+            }
+          },
+          {
+            "name": "include_virtual",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Virtual"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TablesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema/{table_name}": {
+      "get": {
+        "summary": "Schema",
+        "operationId": "schema_schema__table_name__get",
+        "parameters": [
+          {
+            "name": "table_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Table Name"
+            }
+          },
+          {
+            "name": "db_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Db Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/er-diagram": {
+      "get": {
+        "summary": "Er Diagram",
+        "operationId": "er_diagram_er_diagram_get",
+        "parameters": [
+          {
+            "name": "db_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Db Id"
+            }
+          },
+          {
+            "name": "include_virtual",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Virtual"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERDiagramResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema-version": {
+      "get": {
+        "summary": "Schema Version",
+        "operationId": "schema_version_schema_version_get",
+        "parameters": [
+          {
+            "name": "db_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Db Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemaVersionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema-events": {
+      "get": {
+        "summary": "Schema Events",
+        "operationId": "schema_events_schema_events_get",
+        "parameters": [
+          {
+            "name": "db_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Db Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/query": {
+      "post": {
+        "summary": "Query",
+        "operationId": "query_query_post",
+        "parameters": [
+          {
+            "name": "db_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Db Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ColumnSchema": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "primary_key": {
+            "type": "boolean",
+            "title": "Primary Key",
+            "default": false
+          },
+          "not_null": {
+            "type": "boolean",
+            "title": "Not Null",
+            "default": false
+          },
+          "default": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default"
+          },
+          "foreign_key": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ForeignKeyRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "ColumnSchema"
+      },
+      "DatabaseInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "db_path": {
+            "type": "string",
+            "title": "Db Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "db_path"
+        ],
+        "title": "DatabaseInfo"
+      },
+      "ERDiagramResponse": {
+        "properties": {
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/TableSummary"
+            },
+            "type": "array",
+            "title": "Tables"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/ERNode"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/EREdge"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/ERStats"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tables",
+          "nodes",
+          "edges",
+          "stats"
+        ],
+        "title": "ERDiagramResponse"
+      },
+      "EREdge": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "sourceHandle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcehandle"
+          },
+          "targetHandle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targethandle"
+          },
+          "type": {
+            "type": "string",
+            "const": "relationshipEdge",
+            "title": "Type",
+            "default": "relationshipEdge"
+          },
+          "data": {
+            "$ref": "#/components/schemas/EREdgeData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "target",
+          "data"
+        ],
+        "title": "EREdge"
+      },
+      "EREdgeData": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "fromColumns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fromcolumns"
+          },
+          "toColumns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tocolumns"
+          },
+          "onDelete": {
+            "type": "string",
+            "title": "Ondelete"
+          },
+          "onUpdate": {
+            "type": "string",
+            "title": "Onupdate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fromColumns",
+          "toColumns",
+          "onDelete",
+          "onUpdate"
+        ],
+        "title": "EREdgeData"
+      },
+      "ERNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "tableNode",
+            "title": "Type",
+            "default": "tableNode"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ERNodeData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "data"
+        ],
+        "title": "ERNode"
+      },
+      "ERNodeColumn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "isPrimaryKey": {
+            "type": "boolean",
+            "title": "Isprimarykey",
+            "default": false
+          },
+          "isForeignKey": {
+            "type": "boolean",
+            "title": "Isforeignkey",
+            "default": false
+          },
+          "fkTarget": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fktarget"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "ERNodeColumn"
+      },
+      "ERNodeData": {
+        "properties": {
+          "tableName": {
+            "type": "string",
+            "title": "Tablename"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/ERNodeColumn"
+            },
+            "type": "array",
+            "title": "Columns"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tableName",
+          "columns"
+        ],
+        "title": "ERNodeData"
+      },
+      "ERStats": {
+        "properties": {
+          "table_count": {
+            "type": "integer",
+            "title": "Table Count"
+          },
+          "relationship_count": {
+            "type": "integer",
+            "title": "Relationship Count"
+          },
+          "isolated_tables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Isolated Tables"
+          }
+        },
+        "type": "object",
+        "required": [
+          "table_count",
+          "relationship_count",
+          "isolated_tables"
+        ],
+        "title": "ERStats"
+      },
+      "ForeignKeyConstraint": {
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Columns"
+          },
+          "referenced_table": {
+            "type": "string",
+            "title": "Referenced Table"
+          },
+          "referenced_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Referenced Columns"
+          },
+          "on_delete": {
+            "type": "string",
+            "title": "On Delete"
+          },
+          "on_update": {
+            "type": "string",
+            "title": "On Update"
+          }
+        },
+        "type": "object",
+        "required": [
+          "columns",
+          "referenced_table",
+          "referenced_columns",
+          "on_delete",
+          "on_update"
+        ],
+        "title": "ForeignKeyConstraint"
+      },
+      "ForeignKeyRef": {
+        "properties": {
+          "referenced_table": {
+            "type": "string",
+            "title": "Referenced Table"
+          },
+          "referenced_column": {
+            "type": "string",
+            "title": "Referenced Column"
+          },
+          "on_delete": {
+            "type": "string",
+            "title": "On Delete"
+          },
+          "on_update": {
+            "type": "string",
+            "title": "On Update"
+          }
+        },
+        "type": "object",
+        "required": [
+          "referenced_table",
+          "referenced_column",
+          "on_delete",
+          "on_update"
+        ],
+        "title": "ForeignKeyRef"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "readonly": {
+            "type": "boolean",
+            "title": "Readonly",
+            "default": true
+          },
+          "databases": {
+            "items": {
+              "$ref": "#/components/schemas/DatabaseInfo"
+            },
+            "type": "array",
+            "title": "Databases"
+          },
+          "default_db_id": {
+            "type": "string",
+            "title": "Default Db Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "databases",
+          "default_db_id"
+        ],
+        "title": "HealthResponse"
+      },
+      "IndexSchema": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "unique": {
+            "type": "boolean",
+            "title": "Unique"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Columns"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "unique",
+          "columns"
+        ],
+        "title": "IndexSchema"
+      },
+      "QueryRequest": {
+        "properties": {
+          "sql": {
+            "type": "string",
+            "title": "Sql"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 1000
+          }
+        },
+        "type": "object",
+        "required": [
+          "sql"
+        ],
+        "title": "QueryRequest"
+      },
+      "QueryResponse": {
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Columns"
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "row_count": {
+            "type": "integer",
+            "title": "Row Count"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          },
+          "execution_ms": {
+            "type": "number",
+            "title": "Execution Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "columns",
+          "rows",
+          "row_count",
+          "truncated",
+          "execution_ms"
+        ],
+        "title": "QueryResponse"
+      },
+      "SchemaVersionResponse": {
+        "properties": {
+          "db_id": {
+            "type": "string",
+            "title": "Db Id"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "db_id",
+          "version"
+        ],
+        "title": "SchemaVersionResponse"
+      },
+      "TableSchema": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "table",
+              "view",
+              "virtual"
+            ],
+            "title": "Type"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/ColumnSchema"
+            },
+            "type": "array",
+            "title": "Columns"
+          },
+          "primary_key_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Primary Key Columns"
+          },
+          "foreign_keys": {
+            "items": {
+              "$ref": "#/components/schemas/ForeignKeyConstraint"
+            },
+            "type": "array",
+            "title": "Foreign Keys"
+          },
+          "indexes": {
+            "items": {
+              "$ref": "#/components/schemas/IndexSchema"
+            },
+            "type": "array",
+            "title": "Indexes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "columns",
+          "primary_key_columns",
+          "foreign_keys"
+        ],
+        "title": "TableSchema"
+      },
+      "TableSummary": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "table",
+              "view",
+              "virtual"
+            ],
+            "title": "Type"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "TableSummary"
+      },
+      "TablesResponse": {
+        "properties": {
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/TableSummary"
+            },
+            "type": "array",
+            "title": "Tables"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tables"
+        ],
+        "title": "TablesResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

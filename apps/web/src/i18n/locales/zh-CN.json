@@ -1,0 +1,86 @@
+{
+  "app": {
+    "name": "sqliteviewer"
+  },
+  "nav": {
+    "diagram": "关系图",
+    "schema": "表结构",
+    "query": "数据查询"
+  },
+  "header": {
+    "selectDatabase": "选择数据库",
+    "toggleTheme": "切换主题",
+    "language": "语言"
+  },
+  "language": {
+    "en": "English",
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "ja": "日本語"
+  },
+  "sidebar": {
+    "searchPlaceholder": "搜索表…",
+    "noTablesMatch": "没有匹配的表",
+    "view": "视图",
+    "collapse": "收起侧栏",
+    "expand": "展开侧栏",
+    "pin": "钉住侧栏",
+    "unpin": "取消钉住"
+  },
+  "connection": {
+    "title": "无法连接数据库",
+    "hint": "请确认查看器已启动，且数据库路径正确。",
+    "retry": "重试",
+    "loadingSchema": "正在加载数据库结构…"
+  },
+  "inspector": {
+    "title": "SQL 查询",
+    "emptyState": "从侧边栏选择表，或在关系图上双击表以开始查询。",
+    "run": "运行",
+    "runHint": "上限 {{limit}} · Ctrl+Enter"
+  },
+  "schema": {
+    "selectTable": "从侧边栏选择表以查看其结构",
+    "loadingFor": "正在加载 {{table}} 的结构…",
+    "column": "列",
+    "type": "类型",
+    "constraints": "约束",
+    "default": "默认值",
+    "primaryKey": "主键",
+    "notNull": "非空",
+    "nullValue": "空值",
+    "foreignKeys": "外键",
+    "onDeleteUpdate": "删除时 {{onDelete}} · 更新时 {{onUpdate}}"
+  },
+  "er": {
+    "noData": "暂无关系图数据。",
+    "stats": "{{tables}} 张表 · {{relationships}} 个关系",
+    "foreignKeysOnly": "仅显示已声明的外键关系",
+    "largeSchema": "表较多，布局可能需要一些时间",
+    "reLayout": "重新布局"
+  },
+  "query": {
+    "runToSeeResults": "运行查询以查看结果",
+    "noColumns": "查询未返回任何列",
+    "rowCount_one": "{{count}} 行",
+    "rowCount_other": "{{count}} 行",
+    "truncated": "（已截断）",
+    "executionMs": "{{ms}} 毫秒",
+    "noRows": "未返回任何行",
+    "nullValue": "空值"
+  },
+  "errors": {
+    "unknown": "出现错误，请重试。",
+    "databaseNotFound": "找不到数据库文件。",
+    "databaseLocked": "数据库正被其他进程占用。",
+    "databaseCorrupt": "数据库文件可能已损坏。",
+    "noDatabaseSelected": "未选择数据库。",
+    "sqlEmpty": "请先输入 SQL 语句再运行。",
+    "readOnlySqlOnly": "仅允许只读查询（SELECT、WITH、PRAGMA、EXPLAIN）。",
+    "queryFailed": "查询未能完成。",
+    "invalidTableName": "无效的表名：{{name}}",
+    "tableNotFound": "找不到该表。",
+    "invalidIdentifier": "无效的名称。",
+    "connectionFailed": "无法连接数据库。"
+  }
+}

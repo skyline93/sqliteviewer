@@ -1,0 +1,36 @@
+# Dependencies
+**/node_modules/
+**/.venv/
+*.egg-info/
+.eggs/
+
+# Build outputs
+dist/
+apps/web/dist/
+apps/api/sqliteviewer/static/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.local
+
+# Test databases
+sample_shop.db
+*.db

@@ -1,0 +1,86 @@
+{
+  "app": {
+    "name": "sqliteviewer"
+  },
+  "nav": {
+    "diagram": "Diagram",
+    "schema": "Schema",
+    "query": "Query"
+  },
+  "header": {
+    "selectDatabase": "Select database",
+    "toggleTheme": "Toggle theme",
+    "language": "Language"
+  },
+  "language": {
+    "en": "English",
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "ja": "日本語"
+  },
+  "sidebar": {
+    "searchPlaceholder": "Search tables…",
+    "noTablesMatch": "No tables match your search",
+    "view": "view",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "pin": "Pin sidebar",
+    "unpin": "Unpin sidebar"
+  },
+  "connection": {
+    "title": "Cannot connect to the database",
+    "hint": "Make sure the viewer is running and the database path is correct.",
+    "retry": "Retry",
+    "loadingSchema": "Loading database schema…"
+  },
+  "inspector": {
+    "title": "SQL Query",
+    "emptyState": "Select a table from the sidebar, or double-click a table on the diagram to start querying.",
+    "run": "Run",
+    "runHint": "Limit {{limit}} · Cmd+Enter"
+  },
+  "schema": {
+    "selectTable": "Select a table from the sidebar to view its structure",
+    "loadingFor": "Loading schema for {{table}}…",
+    "column": "Column",
+    "type": "Type",
+    "constraints": "Constraints",
+    "default": "Default",
+    "primaryKey": "PK",
+    "notNull": "NOT NULL",
+    "nullValue": "NULL",
+    "foreignKeys": "Foreign Keys",
+    "onDeleteUpdate": "ON DELETE {{onDelete}} · ON UPDATE {{onUpdate}}"
+  },
+  "er": {
+    "noData": "No diagram data available.",
+    "stats": "{{tables}} tables · {{relationships}} relationships",
+    "foreignKeysOnly": "Only foreign key relationships are shown",
+    "largeSchema": "Large schema — layout may take a moment",
+    "reLayout": "Re-layout"
+  },
+  "query": {
+    "runToSeeResults": "Run a query to see results",
+    "noColumns": "Query returned no columns",
+    "rowCount_one": "{{count}} row",
+    "rowCount_other": "{{count}} rows",
+    "truncated": "(truncated)",
+    "executionMs": "{{ms}} ms",
+    "noRows": "No rows returned",
+    "nullValue": "NULL"
+  },
+  "errors": {
+    "unknown": "Something went wrong. Please try again.",
+    "databaseNotFound": "The database file could not be found.",
+    "databaseLocked": "The database is in use by another process.",
+    "databaseCorrupt": "The database file appears to be damaged.",
+    "noDatabaseSelected": "No database selected.",
+    "sqlEmpty": "Enter a SQL statement before running.",
+    "readOnlySqlOnly": "Only read-only queries are allowed (SELECT, WITH, PRAGMA, EXPLAIN).",
+    "queryFailed": "The query could not be completed.",
+    "invalidTableName": "Invalid table name: {{name}}",
+    "tableNotFound": "Table not found.",
+    "invalidIdentifier": "Invalid name.",
+    "connectionFailed": "Cannot connect to the database."
+  }
+}

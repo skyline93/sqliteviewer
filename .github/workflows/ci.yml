@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Node dependencies
+        run: pnpm install
+
+      - name: Install Python package
+        run: |
+          python -m pip install -e "apps/api[dev]"
+
+      - name: Generate API types
+        run: pnpm generate:api
+
+      - name: Frontend tests
+        run: pnpm test:web
+
+      - name: Backend tests
+        run: pnpm test:api
+
+      - name: Build web assets
+        run: pnpm build:web
+
+      - name: Build Python package
+        run: |
+          python -m pip install build
+          cd apps/api && python -m build --outdir ../../dist

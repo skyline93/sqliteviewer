@@ -1,0 +1,21 @@
+{
+  "name": "sqliteviewer-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:api": "apps/api/.venv/bin/sqliteviewer --api-only --db-path sample_shop.db",
+    "dev:web": "pnpm --filter web dev",
+    "dev": "concurrently -n api,web -c blue,green \"pnpm dev:api\" \"pnpm dev:web\"",
+    "generate:api": "apps/api/.venv/bin/python scripts/export_openapi.py && pnpm exec openapi-typescript packages/api-types/openapi.json -o packages/api-types/src/schema.d.ts",
+    "test:web": "pnpm --filter web test:run",
+    "test:api": "apps/api/.venv/bin/pytest apps/api -v",
+    "test": "pnpm test:web && pnpm test:api",
+    "build:web": "pnpm --filter web build",
+    "build": "pnpm generate:api && pnpm build:web && ./scripts/build_package.sh",
+    "lint": "pnpm --filter web lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "openapi-typescript": "^7.6.1"
+  }
+}

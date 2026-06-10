@@ -1,0 +1,110 @@
+from __future__ import annotations
+
+import re
+import time
+from dataclasses import dataclass
+from typing import Any
+
+import aiosqlite
+
+ALLOWED_START = frozenset({"SELECT", "WITH", "PRAGMA", "EXPLAIN"})
+
+FORBIDDEN_KEYWORDS = re.compile(
+    r"\b("
+    r"INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|ATTACH|DETACH|REPLACE|"
+    r"VACUUM|REINDEX|TRUNCATE|GRANT|REVOKE"
+    r")\b",
+    re.IGNORECASE,
+)
+
+LIMIT_RE = re.compile(r"\blimit\b", re.IGNORECASE)
+
+
+class InvalidSqlError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class QueryResult:
+    columns: list[str]
+    rows: list[dict[str, Any]]
+    row_count: int
+    truncated: bool
+    execution_ms: float
+
+
+def _normalize_sql(sql: str) -> str:
+    stripped = sql.strip()
+    if not stripped:
+        raise InvalidSqlError("SQL must not be empty")
+    if ";" in stripped.rstrip(";"):
+        raise InvalidSqlError("Multiple statements are not allowed")
+    return stripped.rstrip(";")
+
+
+def _validate_readonly_sql(sql: str) -> str:
+    normalized = _normalize_sql(sql)
+    if FORBIDDEN_KEYWORDS.search(normalized):
+        raise InvalidSqlError("Only read-only queries are allowed")
+
+    first_token = normalized.lstrip("(").split(None, 1)[0].upper()
+    if first_token not in ALLOWED_START:
+        raise InvalidSqlError(
+            "Query must start with SELECT, WITH, PRAGMA, or EXPLAIN"
+        )
+    return normalized
+
+
+def _apply_row_limit(sql: str, limit: int) -> str:
+    if LIMIT_RE.search(sql):
+        return sql
+    return f"{sql} LIMIT {limit + 1}"
+
+
+def _serialize_value(value: Any) -> Any:
+    if value is None:
+        return None
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    if isinstance(value, (int, float, str, bool)):
+        return value
+    return str(value)
+
+
+async def execute_readonly_query(
+    db: aiosqlite.Connection,
+    sql: str,
+    *,
+    limit: int = 1000,
+) -> QueryResult:
+    validated = _validate_readonly_sql(sql)
+    limited_sql = _apply_row_limit(validated, limit)
+
+    await db.execute("PRAGMA busy_timeout = 5000")
+    db.row_factory = aiosqlite.Row
+
+    started = time.perf_counter()
+    try:
+        async with db.execute(limited_sql) as cursor:
+            raw_rows = await cursor.fetchall()
+            columns = [desc[0] for desc in cursor.description or ()]
+    except aiosqlite.OperationalError as exc:
+        raise InvalidSqlError(str(exc)) from exc
+    finally:
+        execution_ms = (time.perf_counter() - started) * 1000
+
+    truncated = len(raw_rows) > limit
+    if truncated:
+        raw_rows = raw_rows[:limit]
+
+    rows = [
+        {col: _serialize_value(row[col]) for col in columns} for row in raw_rows
+    ]
+
+    return QueryResult(
+        columns=columns,
+        rows=rows,
+        row_count=len(rows),
+        truncated=truncated,
+        execution_ms=round(execution_ms, 2),
+    )
