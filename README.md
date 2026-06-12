@@ -1,103 +1,175 @@
 # sqliteviewer
 
-SQLite schema viewer with modern ER diagram visualization.
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.0-blue" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/python-≥3.11-blue" alt="Python ≥3.11">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
+</p>
 
-## Quick start
+**Instant SQLite explorer.** Point it at any SQLite database and get a visual ER diagram, table inspector, and full SQL query console — all from a single command. No config, no signup, no cloud dependency.
 
-Install from source (after building web assets):
+## What is sqliteviewer?
+
+You have a SQLite database and want to see what is inside it. Maybe it is from a side project, maybe a production backup, maybe something you downloaded. Instead of opening a generic SQLite GUI or writing `SELECT * FROM sqlite_master` by hand, you run:
 
 ```bash
-pnpm install
-./scripts/build_web_assets.sh
-cd apps/api
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-
-sqliteviewer --db-path sample_shop.db --open
+sqliteviewer --db-path your-database.db --open
 ```
 
-Open http://127.0.0.1:8000 — the CLI serves both the web UI and API from a single process.
+A browser tab opens showing:
 
-Pass multiple `--db-path` flags to register several databases. The UI provides a dropdown to switch between them.
+- **ER diagram** — auto-laid-out graph of every table and foreign-key relationship
+- **Table inspector** — columns, types, primary keys, foreign keys, and indexes per table
+- **SQL console** — write and run any query (SELECT, INSERT, UPDATE, DELETE, DDL) with syntax highlighting
+- **Multi-DB switcher** — register several databases at once and switch between them in the header
 
-Future PyPI install:
+All rendered in a modern dark/light UI. No data leaves your machine — everything runs locally.
+
+## Features
+
+| Feature | Why you care |
+|---|---|
+| 🔷 **ER diagram** | See your whole schema at a glance with React Flow + ELK auto-layout |
+| 🔍 **Table inspector** | Click any table to see columns, PKs, FKs, indexes, and constraints |
+| 📝 **SQL console** | Run any SQL — SELECT, DML, DDL — with CodeMirror syntax highlighting |
+| 🔗 **Multi-database** | Register several `.db` files and switch between them in the UI |
+| 🔄 **Live schema refresh** | The UI updates automatically when another process changes the schema (SSE) |
+| 🌐 **i18n** | English, 中文, 繁體中文, 日本語 |
+| 🔒 **Read-only mode** | Serve databases safely with `--read-only` to disable write operations |
+| 🐍 **Zero dependencies beyond Python** | The frontend is bundled in the wheel — `pip install` is all you need |
+
+### Screenshots
+
+<details>
+<summary>Click to expand</summary>
+
+> TODO: add screenshots of the ER diagram, table inspector, and SQL console. Contributions welcome.
+
+</details>
+
+## Quick Start
 
 ```bash
 pip install sqliteviewer
-sqliteviewer --db-path /path/to/database.db
+sqliteviewer --db-path your-database.db --open
 ```
 
-## Development
+That is it. Open http://127.0.0.1:8000 and explore.
 
-For frontend hot reload, run backend and frontend separately:
-
-```bash
-# One-time setup
-pnpm install
-cd apps/api && python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"
-
-# Terminal 1 — API only (port 8000)
-pnpm dev:api
-
-# Terminal 2 — Vite dev server (port 5173)
-pnpm dev:web
-```
-
-Or run both in parallel:
+For now (pre-PyPI), install from source:
 
 ```bash
-pnpm dev
-```
-
-Open http://localhost:5173 — the frontend proxies `/api/*` to the backend at `http://127.0.0.1:8000`.
-
-### Tests
-
-```bash
-pnpm test
-```
-
-Or individually:
-
-```bash
-pnpm test:web    # Vitest
-pnpm test:api    # pytest
-```
-
-### API type generation
-
-When backend schemas change, regenerate shared TypeScript types:
-
-```bash
-pnpm generate:api
-```
-
-### Release build
-
-One-step package build (web assets + wheel + sdist → `dist/`):
-
-```bash
-pnpm build
-```
-
-Manual steps:
-
-```bash
-./scripts/build_web_assets.sh
+git clone git@gitee.com:greene93/sqlite-viewer.git
+cd sqlite-viewer
+pnpm install && pnpm build
 cd apps/api
-pip install build
-python -m build --outdir ../../dist
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+sqliteviewer --db-path sample_shop.db --open
 ```
 
-The wheel includes the built UI under `sqliteviewer/static/`.
-
-### Test schema auto-refresh (SSE)
+### Multiple databases
 
 ```bash
-python scripts/dev/generate_sample_db.py -o sample_shop.db
-python scripts/dev/mutate_schema.py --db sample_shop.db   # one DDL change per run
+sqliteviewer --db-path prod.db --db-path staging.db --db-path analytics.db --open
 ```
+
+The UI shows a dropdown to switch between them. Each database keeps its own schema view and query history.
+
+## Installation
+
+### From PyPI (coming soon)
+
+```bash
+pip install sqliteviewer
+```
+
+The wheel bundles the frontend — Python 3.11+ is the only prerequisite.
+
+### From source
+
+```bash
+git clone git@gitee.com:greene93/sqlite-viewer.git
+cd sqlite-viewer
+
+# Build the frontend and Python wheel
+pnpm install
+pnpm build
+
+# Install the built wheel
+pip install dist/sqliteviewer-*.whl
+```
+
+### Development install
+
+For frontend hot reload and API type generation, see [DEVELOP.md](DEVELOP.md).
+
+## Usage
+
+### CLI
+
+```bash
+# Explore a single database
+sqliteviewer --db-path ./data.db --open
+
+# Register multiple databases
+sqliteviewer --db-path app.db --db-path logs.db --port 8080
+
+# Read-only mode — blocks INSERT, UPDATE, DELETE, DDL
+sqliteviewer --db-path production.db --read-only
+
+# API only — for frontend development (serves API at /, no UI)
+sqliteviewer --api-only --db-path sample_shop.db
+```
+
+### CLI reference
+
+| Flag | Description |
+|---|---|
+| `--db-path PATH` | SQLite database path (repeatable for multi-DB) |
+| `--host HOST` | Bind address (default: `127.0.0.1`) |
+| `--port PORT` | Bind port (default: `8000`) |
+| `--read-only` | Block SQL write operations |
+| `--api-only` | Serve API only — use with separate Vite dev server |
+| `--open` | Open browser on startup |
+
+### API
+
+All endpoints are served under `/api` by default (or `/` with `--api-only`). Every endpoint needs a `db_id` query parameter.
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/health` | Registered databases, `readonly` status, default DB |
+| `GET` | `/api/tables` | List all tables and views |
+| `GET` | `/api/schema/{table}` | Column details, PKs, FKs, indexes for one table |
+| `GET` | `/api/er-diagram` | Full ER graph — nodes, edges, relationship metadata |
+| `GET` | `/api/schema-version` | Schema fingerprint for change detection |
+| `GET` | `/api/schema-events` | SSE stream (`connected`, `schema_changed` events) |
+| `POST` | `/api/query` | Execute SQL — returns `result_set` or `mutation` |
+
+<details>
+<summary>Example: run a query</summary>
+
+```bash
+curl -s http://127.0.0.1:8000/api/query?db_id=default \
+  -H "Content-Type: application/json" \
+  -d '{"sql": "SELECT * FROM goals LIMIT 3", "limit": 10}' | jq
+```
+
+```json
+{
+  "kind": "result_set",
+  "columns": ["id", "name", "status"],
+  "rows": [
+    {"id": 1, "name": "Learn Rust", "status": "done"},
+    {"id": 2, "name": "Ship MVP", "status": "in_progress"}
+  ],
+  "row_count": 2,
+  "truncated": false,
+  "execution_ms": 1.2
+}
+```
+</details>
 
 ## Project structure
 
@@ -108,51 +180,33 @@ sqlite-viewer/
 │   └── web/          # React + Vite frontend
 ├── packages/
 │   └── api-types/    # OpenAPI-generated TypeScript types
-├── scripts/          # Build and dev utilities
+├── scripts/          # Build, version bump, and release automation
+├── CHANGELOG.md      # Per-release change log
+├── DEVELOP.md        # Developer guide (version mgmt, release workflow)
 └── package.json      # pnpm monorepo root
 ```
 
-## Suggested test databases
+## Contributing
 
-| Database | Location | Notes |
-|----------|----------|-------|
-| Goal Store | `~/.vibe-trading/goals.db` or configured path | Full FK relationships |
-| Jobs | `session-orchestrator/data/jobs.db` | Single table, no FK |
-| Sessions | `~/.vibe-trading/sessions.db` | Two tables, no declared FK |
+Bug reports, feature requests, and pull requests are welcome.
 
-## Features (v0.1)
+- **Report a bug** — open an issue on [Gitee](https://gitee.com/greene93/sqlite-viewer/issues)
+- **Submit a PR** — fork, branch from `dev`, and open a pull request
+- **Development workflow** — see [DEVELOP.md](DEVELOP.md) for dev setup, version management, and the release process
 
-- ER diagram with React Flow + ELK auto-layout
-- Table structure panel with PK/FK/index details
-- Sidebar table browser with search
-- Multi-database support with header dropdown switcher
-- Automatic schema refresh via SSE when database structure changes externally
-- Light / dark theme
-- SQL inspector — run queries, DML (INSERT/UPDATE/DELETE), and DDL (CREATE/ALTER/DROP)
+## License
 
-## CLI options
+MIT — see [LICENSE](LICENSE) (if a LICENSE file is present) or the metadata in `pyproject.toml`.
 
-| Flag | Description |
-|------|-------------|
-| `--db-path` | SQLite database path (repeatable) |
-| `--host` | Bind host (default `127.0.0.1`) |
-| `--port` | Bind port (default `8000`) |
-| `--api-only` | Serve API at `/` only (for frontend dev) |
-| `--open` | Open browser when web UI is available |
-| `--read-only` | Disable SQL write operations (INSERT, UPDATE, DELETE, DDL) |
+## Acknowledgements
 
-## API
+Built with:
 
-When using the default combined server, all endpoints are under the `/api` prefix.
-
-- `GET /api/health` — returns registered databases, `default_db_id`, and `readonly` flag
-- `GET /api/tables?db_id={id}&include_virtual=false`
-- `GET /api/schema/{table_name}?db_id={id}`
-- `GET /api/er-diagram?db_id={id}&include_virtual=false`
-- `GET /api/schema-version?db_id={id}` — schema fingerprint for change detection
-- `GET /api/schema-events?db_id={id}` — SSE stream (`connected`, `schema_changed`)
-- `POST /api/query?db_id={id}` — body: `{ "sql": "...", "limit": 1000 }` (returns `kind: "result_set"` or `kind: "mutation"`)
-
-With `--api-only`, the same routes are available without the `/api` prefix (e.g. `GET /health`).
-
-All data endpoints require the `db_id` query parameter matching a database registered at startup.
+- [FastAPI](https://fastapi.tiangolo.com/) — Python API framework
+- [React](https://react.dev/) + [Vite](https://vite.dev/) — frontend
+- [React Flow](https://reactflow.dev/) + [ELK](https://www.eclipse.org/elk/) — ER diagram layout
+- [CodeMirror](https://codemirror.net/) — SQL editor
+- [Zustand](https://zustand.docs.pmnd.rs/) — state management
+- [Tailwind CSS](https://tailwindcss.com/) — styling
+- [Radix UI](https://www.radix-ui.com/) — accessible primitives
+- [i18next](https://www.i18next.com/) — internationalization

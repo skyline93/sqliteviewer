@@ -12,7 +12,9 @@
     "test": "pnpm test:web && pnpm test:api",
     "build:web": "pnpm --filter web build",
     "build": "pnpm generate:api && pnpm build:web && ./scripts/build_package.sh",
-    "lint": "pnpm --filter web lint"
+    "lint": "pnpm --filter web lint",
+    "version:bump": "./scripts/bump_version.sh",
+    "version:release": "./scripts/release.sh"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",

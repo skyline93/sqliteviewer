@@ -1,7 +1,7 @@
 [project]
 name = "sqliteviewer"
 version = "0.1.0"
-description = "Read-only SQLite schema viewer with ER diagram UI"
+description = "Instant SQLite explorer with ER diagram, schema inspector, and SQL console"
 requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
