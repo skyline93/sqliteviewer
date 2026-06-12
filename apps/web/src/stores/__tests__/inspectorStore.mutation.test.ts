@@ -38,6 +38,8 @@ describe("inspectorStore mutations", () => {
     vi.mocked(api.query).mockResolvedValue({
       kind: "mutation",
       rows_affected: 1,
+      row_count: 0,
+      truncated: false,
       execution_ms: 2,
     });
 
@@ -53,6 +55,8 @@ describe("inspectorStore mutations", () => {
     vi.mocked(api.query).mockResolvedValue({
       kind: "mutation",
       rows_affected: 0,
+      row_count: 0,
+      truncated: false,
       execution_ms: 1,
     });
 
@@ -66,6 +70,8 @@ describe("inspectorStore mutations", () => {
     vi.mocked(api.query).mockResolvedValue({
       kind: "mutation",
       rows_affected: 1,
+      row_count: 0,
+      truncated: false,
       execution_ms: 1,
     });
 

@@ -20,6 +20,8 @@ describe("QueryResultsTable", () => {
       result: {
         kind: "mutation",
         rows_affected: 3,
+        row_count: 0,
+        truncated: false,
         execution_ms: 1.2,
       },
       loading: false,
