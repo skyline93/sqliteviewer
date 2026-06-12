@@ -37,7 +37,8 @@
     "title": "SQL 查詢",
     "emptyState": "從側邊欄選擇表，或在關係圖上按兩下表以開始查詢。",
     "run": "執行",
-    "runHint": "上限 {{limit}} · Ctrl+Enter"
+    "runHint": "上限 {{limit}} · Ctrl+Enter",
+    "readOnlyBanner": "唯讀模式 — 寫入操作（INSERT、UPDATE、DELETE、DDL）已停用。"
   },
   "schema": {
     "selectTable": "從側邊欄選擇表以檢視其結構",
@@ -67,7 +68,11 @@
     "truncated": "（已截斷）",
     "executionMs": "{{ms}} 毫秒",
     "noRows": "未傳回任何列",
-    "nullValue": "空值"
+    "nullValue": "空值",
+    "mutationSuccess": "陳述式執行成功",
+    "rowsAffected_one": "影響 {{count}} 列",
+    "rowsAffected_other": "影響 {{count}} 列",
+    "lastInsertRowid": "最後插入列 ID：{{id}}"
   },
   "errors": {
     "unknown": "發生錯誤，請重試。",
@@ -76,7 +81,8 @@
     "databaseCorrupt": "資料庫檔案可能已損壞。",
     "noDatabaseSelected": "未選擇資料庫。",
     "sqlEmpty": "請先輸入 SQL 陳述式再執行。",
-    "readOnlySqlOnly": "僅允許唯讀查詢（SELECT、WITH、PRAGMA、EXPLAIN）。",
+    "readOnlySqlOnly": "不允許執行該陳述式。唯讀模式下僅支援 SELECT、WITH、PRAGMA 和 EXPLAIN。",
+    "writeDisabledInReadOnly": "唯讀模式下已停用寫入操作。",
     "queryFailed": "查詢未能完成。",
     "invalidTableName": "無效的表名：{{name}}",
     "tableNotFound": "找不到該表。",

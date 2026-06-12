@@ -47,7 +47,31 @@ export function QueryResultsTable({ result, loading, error }: QueryResultsTableP
     );
   }
 
-  if (result.columns.length === 0) {
+  if (result.kind === "mutation") {
+    return (
+      <div className="flex h-full flex-col justify-center gap-2 p-6 text-sm">
+        <p className="font-medium">{t("query.mutationSuccess")}</p>
+        {result.rows_affected != null && (
+          <p className="text-muted-foreground">
+            {t("query.rowsAffected", { count: result.rows_affected })}
+          </p>
+        )}
+        {result.last_insert_rowid != null && (
+          <p className="text-muted-foreground">
+            {t("query.lastInsertRowid", { id: result.last_insert_rowid })}
+          </p>
+        )}
+        <p className="text-xs text-muted-foreground">
+          {t("query.executionMs", { ms: result.execution_ms.toFixed(1) })}
+        </p>
+      </div>
+    );
+  }
+
+  const columns = result.columns ?? [];
+  const rows = result.rows ?? [];
+
+  if (columns.length === 0) {
     return (
       <div className="flex h-full items-center justify-center p-6 text-sm text-muted-foreground">
         {t("query.noColumns")}
@@ -58,7 +82,7 @@ export function QueryResultsTable({ result, loading, error }: QueryResultsTableP
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="shrink-0 border-b px-4 py-2 text-xs text-muted-foreground">
-        {t("query.rowCount", { count: result.row_count })}
+        {t("query.rowCount", { count: result.row_count ?? 0 })}
         {result.truncated && ` ${t("query.truncated")}`}
         {" · "}
         {t("query.executionMs", { ms: result.execution_ms.toFixed(1) })}
@@ -68,7 +92,7 @@ export function QueryResultsTable({ result, loading, error }: QueryResultsTableP
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b bg-muted/50 text-left text-xs text-muted-foreground">
-                {result.columns.map((col) => (
+                {columns.map((col) => (
                   <th key={col} className="whitespace-nowrap px-3 py-2 font-medium">
                     {col}
                   </th>
@@ -76,19 +100,19 @@ export function QueryResultsTable({ result, loading, error }: QueryResultsTableP
               </tr>
             </thead>
             <tbody>
-              {result.rows.length === 0 ? (
+              {rows.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={result.columns.length}
+                    colSpan={columns.length}
                     className="px-3 py-6 text-center text-muted-foreground"
                   >
                     {t("query.noRows")}
                   </td>
                 </tr>
               ) : (
-                result.rows.map((row, rowIndex) => (
+                rows.map((row, rowIndex) => (
                   <tr key={rowIndex} className="border-b border-border/50 hover:bg-muted/30">
-                    {result.columns.map((col) => (
+                    {columns.map((col) => (
                       <td
                         key={col}
                         className="max-w-[320px] truncate whitespace-nowrap px-3 py-2 font-mono text-xs"

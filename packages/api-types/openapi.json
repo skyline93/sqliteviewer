@@ -770,6 +770,18 @@
       },
       "QueryResponse": {
         "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "result_set",
+              "mutation"
+            ],
+            "title": "Kind"
+          },
+          "execution_ms": {
+            "type": "number",
+            "title": "Execution Ms"
+          },
           "columns": {
             "items": {
               "type": "string"
@@ -787,23 +799,40 @@
           },
           "row_count": {
             "type": "integer",
-            "title": "Row Count"
+            "title": "Row Count",
+            "default": 0
           },
           "truncated": {
             "type": "boolean",
-            "title": "Truncated"
+            "title": "Truncated",
+            "default": false
           },
-          "execution_ms": {
-            "type": "number",
-            "title": "Execution Ms"
+          "rows_affected": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows Affected"
+          },
+          "last_insert_rowid": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Insert Rowid"
           }
         },
         "type": "object",
         "required": [
-          "columns",
-          "rows",
-          "row_count",
-          "truncated",
+          "kind",
           "execution_ms"
         ],
         "title": "QueryResponse"

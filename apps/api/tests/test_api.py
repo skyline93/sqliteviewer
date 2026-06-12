@@ -23,6 +23,11 @@ def multi_db_client(with_fk_db: Path, single_table_db: Path) -> create_app:
     )
 
 
+@pytest.fixture
+def readonly_fk_client(with_fk_db: Path) -> create_app:
+    return create_app({"with_fk": str(with_fk_db)}, readonly=True)
+
+
 @pytest.mark.asyncio
 async def test_health(with_fk_client, with_fk_db: Path) -> None:
     transport = ASGITransport(app=with_fk_client)
@@ -31,11 +36,20 @@ async def test_health(with_fk_client, with_fk_db: Path) -> None:
         assert resp.status_code == 200
         data = resp.json()
         assert data["status"] == "ok"
-        assert data["readonly"] is True
+        assert data["readonly"] is False
         assert data["default_db_id"] == "with_fk"
         assert len(data["databases"]) == 1
         assert data["databases"][0]["id"] == "with_fk"
         assert Path(data["databases"][0]["db_path"]) == with_fk_db.resolve()
+
+
+@pytest.mark.asyncio
+async def test_health_readonly_mode(readonly_fk_client) -> None:
+    transport = ASGITransport(app=readonly_fk_client)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        resp = await client.get("/health")
+        assert resp.status_code == 200
+        assert resp.json()["readonly"] is True
 
 
 @pytest.mark.asyncio

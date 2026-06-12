@@ -37,7 +37,8 @@
     "title": "SQL クエリ",
     "emptyState": "サイドバーからテーブルを選択するか、ダイアグラム上のテーブルをダブルクリックしてクエリを開始してください。",
     "run": "実行",
-    "runHint": "上限 {{limit}} · Cmd+Enter"
+    "runHint": "上限 {{limit}} · Cmd+Enter",
+    "readOnlyBanner": "読み取り専用モード — 書き込み操作（INSERT、UPDATE、DELETE、DDL）は無効です。"
   },
   "schema": {
     "selectTable": "サイドバーからテーブルを選択して構造を表示",
@@ -67,7 +68,11 @@
     "truncated": "（切り捨て）",
     "executionMs": "{{ms}} ms",
     "noRows": "行が返されませんでした",
-    "nullValue": "NULL"
+    "nullValue": "NULL",
+    "mutationSuccess": "ステートメントが正常に実行されました",
+    "rowsAffected_one": "{{count}} 行が影響を受けました",
+    "rowsAffected_other": "{{count}} 行が影響を受けました",
+    "lastInsertRowid": "最後に挿入された行 ID: {{id}}"
   },
   "errors": {
     "unknown": "エラーが発生しました。もう一度お試しください。",
@@ -76,7 +81,8 @@
     "databaseCorrupt": "データベースファイルが破損している可能性があります。",
     "noDatabaseSelected": "データベースが選択されていません。",
     "sqlEmpty": "実行する前に SQL 文を入力してください。",
-    "readOnlySqlOnly": "読み取り専用クエリのみ許可されています（SELECT、WITH、PRAGMA、EXPLAIN）。",
+    "readOnlySqlOnly": "このステートメントは許可されていません。読み取り専用モードでは SELECT、WITH、PRAGMA、EXPLAIN のみ実行できます。",
+    "writeDisabledInReadOnly": "読み取り専用モードでは書き込み操作は無効です。",
     "queryFailed": "クエリを完了できませんでした。",
     "invalidTableName": "無効なテーブル名: {{name}}",
     "tableNotFound": "テーブルが見つかりません。",

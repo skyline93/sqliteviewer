@@ -314,18 +314,33 @@ export interface components {
         };
         /** QueryResponse */
         QueryResponse: {
-            /** Columns */
-            columns: string[];
-            /** Rows */
-            rows: {
-                [key: string]: unknown;
-            }[];
-            /** Row Count */
-            row_count: number;
-            /** Truncated */
-            truncated: boolean;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "result_set" | "mutation";
             /** Execution Ms */
             execution_ms: number;
+            /** Columns */
+            columns?: string[];
+            /** Rows */
+            rows?: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Row Count
+             * @default 0
+             */
+            row_count: number;
+            /**
+             * Truncated
+             * @default false
+             */
+            truncated: boolean;
+            /** Rows Affected */
+            rows_affected?: number | null;
+            /** Last Insert Rowid */
+            last_insert_rowid?: number | null;
         };
         /** SchemaVersionResponse */
         SchemaVersionResponse: {

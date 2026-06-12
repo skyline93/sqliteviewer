@@ -37,7 +37,8 @@
     "title": "SQL Query",
     "emptyState": "Select a table from the sidebar, or double-click a table on the diagram to start querying.",
     "run": "Run",
-    "runHint": "Limit {{limit}} · Cmd+Enter"
+    "runHint": "Limit {{limit}} · Cmd+Enter",
+    "readOnlyBanner": "Read-only mode — write operations (INSERT, UPDATE, DELETE, DDL) are disabled."
   },
   "schema": {
     "selectTable": "Select a table from the sidebar to view its structure",
@@ -67,7 +68,11 @@
     "truncated": "(truncated)",
     "executionMs": "{{ms}} ms",
     "noRows": "No rows returned",
-    "nullValue": "NULL"
+    "nullValue": "NULL",
+    "mutationSuccess": "Statement executed successfully",
+    "rowsAffected_one": "{{count}} row affected",
+    "rowsAffected_other": "{{count}} rows affected",
+    "lastInsertRowid": "Last insert rowid: {{id}}"
   },
   "errors": {
     "unknown": "Something went wrong. Please try again.",
@@ -76,7 +81,8 @@
     "databaseCorrupt": "The database file appears to be damaged.",
     "noDatabaseSelected": "No database selected.",
     "sqlEmpty": "Enter a SQL statement before running.",
-    "readOnlySqlOnly": "Only read-only queries are allowed (SELECT, WITH, PRAGMA, EXPLAIN).",
+    "readOnlySqlOnly": "This statement is not allowed. In read-only mode, only SELECT, WITH, PRAGMA, and EXPLAIN are permitted.",
+    "writeDisabledInReadOnly": "Write operations are disabled in read-only mode.",
     "queryFailed": "The query could not be completed.",
     "invalidTableName": "Invalid table name: {{name}}",
     "tableNotFound": "Table not found.",

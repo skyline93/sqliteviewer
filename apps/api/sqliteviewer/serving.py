@@ -34,10 +34,12 @@ def _resolve_static_file(static_root: Path, relative_path: str) -> Path | None:
 def create_serving_app(
     databases: dict[str, str] | None = None,
     static_dir: Path | None = None,
+    *,
+    readonly: bool = False,
 ) -> FastAPI:
     """Create a combined app that serves the API under /api and the SPA at /."""
     static_root = static_dir if static_dir is not None else get_static_dir()
-    api_app = create_app(databases)
+    api_app = create_app(databases, readonly=readonly)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:

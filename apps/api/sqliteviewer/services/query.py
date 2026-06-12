@@ -7,13 +7,18 @@ from typing import Any
 
 import aiosqlite
 
-ALLOWED_START = frozenset({"SELECT", "WITH", "PRAGMA", "EXPLAIN"})
+READ_START = frozenset({"SELECT", "WITH", "PRAGMA", "EXPLAIN"})
 
 FORBIDDEN_KEYWORDS = re.compile(
     r"\b("
     r"INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|ATTACH|DETACH|REPLACE|"
     r"VACUUM|REINDEX|TRUNCATE|GRANT|REVOKE"
     r")\b",
+    re.IGNORECASE,
+)
+
+WRITABLE_FORBIDDEN_KEYWORDS = re.compile(
+    r"\b(ATTACH|DETACH)\b",
     re.IGNORECASE,
 )
 
@@ -33,6 +38,13 @@ class QueryResult:
     execution_ms: float
 
 
+@dataclass(frozen=True)
+class MutationResult:
+    rows_affected: int
+    last_insert_rowid: int | None
+    execution_ms: float
+
+
 def _normalize_sql(sql: str) -> str:
     stripped = sql.strip()
     if not stripped:
@@ -42,16 +54,31 @@ def _normalize_sql(sql: str) -> str:
     return stripped.rstrip(";")
 
 
+def _first_token(sql: str) -> str:
+    return _normalize_sql(sql).lstrip("(").split(None, 1)[0].upper()
+
+
+def is_read_query(sql: str) -> bool:
+    return _first_token(sql) in READ_START
+
+
 def _validate_readonly_sql(sql: str) -> str:
     normalized = _normalize_sql(sql)
     if FORBIDDEN_KEYWORDS.search(normalized):
         raise InvalidSqlError("Only read-only queries are allowed")
 
     first_token = normalized.lstrip("(").split(None, 1)[0].upper()
-    if first_token not in ALLOWED_START:
+    if first_token not in READ_START:
         raise InvalidSqlError(
             "Query must start with SELECT, WITH, PRAGMA, or EXPLAIN"
         )
+    return normalized
+
+
+def _validate_writable_sql(sql: str) -> str:
+    normalized = _normalize_sql(sql)
+    if WRITABLE_FORBIDDEN_KEYWORDS.search(normalized):
+        raise InvalidSqlError("ATTACH and DETACH are not allowed")
     return normalized
 
 
@@ -71,14 +98,13 @@ def _serialize_value(value: Any) -> Any:
     return str(value)
 
 
-async def execute_readonly_query(
+async def execute_read_query(
     db: aiosqlite.Connection,
     sql: str,
     *,
     limit: int = 1000,
 ) -> QueryResult:
-    validated = _validate_readonly_sql(sql)
-    limited_sql = _apply_row_limit(validated, limit)
+    limited_sql = _apply_row_limit(sql, limit)
 
     await db.execute("PRAGMA busy_timeout = 5000")
     db.row_factory = aiosqlite.Row
@@ -108,3 +134,31 @@ async def execute_readonly_query(
         truncated=truncated,
         execution_ms=round(execution_ms, 2),
     )
+
+
+async def execute_write_query(
+    db: aiosqlite.Connection,
+    sql: str,
+) -> MutationResult:
+    await db.execute("PRAGMA busy_timeout = 5000")
+
+    started = time.perf_counter()
+    try:
+        async with db.execute(sql) as cursor:
+            rows_affected = cursor.rowcount
+            last_insert_rowid = cursor.lastrowid
+        await db.commit()
+    except aiosqlite.OperationalError as exc:
+        raise InvalidSqlError(str(exc)) from exc
+    finally:
+        execution_ms = (time.perf_counter() - started) * 1000
+
+    return MutationResult(
+        rows_affected=rows_affected,
+        last_insert_rowid=last_insert_rowid if last_insert_rowid != 0 else None,
+        execution_ms=round(execution_ms, 2),
+    )
+
+
+# Backward-compatible aliases for existing imports/tests during transition.
+execute_readonly_query = execute_read_query

@@ -37,7 +37,8 @@
     "title": "SQL 查询",
     "emptyState": "从侧边栏选择表，或在关系图上双击表以开始查询。",
     "run": "运行",
-    "runHint": "上限 {{limit}} · Ctrl+Enter"
+    "runHint": "上限 {{limit}} · Ctrl+Enter",
+    "readOnlyBanner": "只读模式 — 写操作（INSERT、UPDATE、DELETE、DDL）已禁用。"
   },
   "schema": {
     "selectTable": "从侧边栏选择表以查看其结构",
@@ -67,7 +68,11 @@
     "truncated": "（已截断）",
     "executionMs": "{{ms}} 毫秒",
     "noRows": "未返回任何行",
-    "nullValue": "空值"
+    "nullValue": "空值",
+    "mutationSuccess": "语句执行成功",
+    "rowsAffected_one": "影响 {{count}} 行",
+    "rowsAffected_other": "影响 {{count}} 行",
+    "lastInsertRowid": "最后插入行 ID：{{id}}"
   },
   "errors": {
     "unknown": "出现错误，请重试。",
@@ -76,7 +81,8 @@
     "databaseCorrupt": "数据库文件可能已损坏。",
     "noDatabaseSelected": "未选择数据库。",
     "sqlEmpty": "请先输入 SQL 语句再运行。",
-    "readOnlySqlOnly": "仅允许只读查询（SELECT、WITH、PRAGMA、EXPLAIN）。",
+    "readOnlySqlOnly": "不允许执行该语句。只读模式下仅支持 SELECT、WITH、PRAGMA 和 EXPLAIN。",
+    "writeDisabledInReadOnly": "只读模式下已禁用写操作。",
     "queryFailed": "查询未能完成。",
     "invalidTableName": "无效的表名：{{name}}",
     "tableNotFound": "找不到该表。",

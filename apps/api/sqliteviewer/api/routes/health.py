@@ -17,5 +17,5 @@ async def health(request: Request) -> HealthResponse:
     return HealthResponse(
         databases=db_list,
         default_db_id=default_db_id,
-        readonly=True,
+        readonly=request.app.state.readonly,
     )

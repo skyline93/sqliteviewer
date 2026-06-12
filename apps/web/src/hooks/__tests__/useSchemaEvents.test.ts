@@ -40,7 +40,7 @@ vi.mock("@/api/client", async () => {
 
 const mockHealth: HealthResponse = {
   status: "ok",
-  readonly: true,
+  readonly: false,
   default_db_id: "shop",
   databases: [{ id: "shop", db_path: "/data/sample_shop.db" }],
 };

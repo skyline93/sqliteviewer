@@ -48,8 +48,13 @@ def serve(
         "--open",
         help="Open browser when the web UI is available",
     ),
+    read_only: bool = typer.Option(
+        False,
+        "--read-only",
+        help="Disable SQL write operations (INSERT, UPDATE, DELETE, DDL)",
+    ),
 ) -> None:
-    """Read-only SQLite schema viewer."""
+    """SQLite schema viewer with SQL inspector."""
     if not db_paths:
         typer.echo("Error: at least one --db-path is required", err=True)
         raise typer.Exit(code=1)
@@ -68,17 +73,19 @@ def serve(
     base_url = f"http://{host}:{port}"
 
     if api_only:
-        application = create_app(registry)
+        application = create_app(registry, readonly=read_only)
         typer.echo(f"API listening on {base_url}/")
     elif ui_available:
-        application = create_serving_app(registry, static_dir=static_dir)
+        application = create_serving_app(
+            registry, static_dir=static_dir, readonly=read_only
+        )
         typer.echo(f"sqliteviewer running at {base_url}/")
         typer.echo(f"API available at {base_url}/api/")
     else:
         typer.echo(f"Warning: {BUILD_WEB_ASSETS_HINT}", err=True)
         typer.echo("Starting in API-only mode.", err=True)
-        application = create_app(registry)
-        typer.echo(f"API listening on {base_url}/")
+        application = create_app(registry, readonly=read_only)
+        typer.echo(f"API listening at {base_url}/")
 
     if open_browser and not api_only and ui_available:
         _schedule_browser_open(f"{base_url}/")

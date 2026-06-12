@@ -45,6 +45,15 @@ def quote_identifier(name: str) -> str:
     return f'"{name}"'
 
 
+def _connect_error_from_operational(exc: aiosqlite.OperationalError) -> DatabaseError:
+    message = str(exc).lower()
+    if "locked" in message:
+        return DatabaseError("database_locked", str(exc))
+    if "malformed" in message or "corrupt" in message or "not a database" in message:
+        return DatabaseError("database_corrupt", str(exc))
+    return DatabaseError("database_error", str(exc))
+
+
 async def open_readonly(db_path: str) -> aiosqlite.Connection:
     path = Path(db_path).resolve()
     if not path.is_file():
@@ -53,12 +62,17 @@ async def open_readonly(db_path: str) -> aiosqlite.Connection:
     try:
         return await aiosqlite.connect(uri, uri=True)
     except aiosqlite.OperationalError as exc:
-        message = str(exc).lower()
-        if "locked" in message:
-            raise DatabaseError("database_locked", str(exc)) from exc
-        if "malformed" in message or "corrupt" in message or "not a database" in message:
-            raise DatabaseError("database_corrupt", str(exc)) from exc
-        raise DatabaseError("database_error", str(exc)) from exc
+        raise _connect_error_from_operational(exc) from exc
+
+
+async def open_readwrite(db_path: str) -> aiosqlite.Connection:
+    path = Path(db_path).resolve()
+    if not path.is_file():
+        raise DatabaseError("database_not_found", f"Database file not found: {path}")
+    try:
+        return await aiosqlite.connect(str(path))
+    except aiosqlite.OperationalError as exc:
+        raise _connect_error_from_operational(exc) from exc
 
 
 def _is_virtual_table(sql: Optional[str]) -> bool:

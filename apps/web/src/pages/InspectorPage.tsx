@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { QueryResultsTable } from "@/features/inspector/QueryResultsTable";
 import { SqlEditor } from "@/features/inspector/SqlEditor";
+import { useDbStore } from "@/stores/dbStore";
 import { useInspectorStore } from "@/stores/inspectorStore";
 
 export function InspectorPage() {
   const { t } = useTranslation();
+  const readonly = useDbStore((s) => s.health?.readonly ?? false);
   const sql = useInspectorStore((s) => s.sql);
   const activeTable = useInspectorStore((s) => s.activeTable);
   const result = useInspectorStore((s) => s.result);
@@ -51,6 +53,11 @@ export function InspectorPage() {
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col">
+        {readonly && (
+          <div className="shrink-0 border-b bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
+            {t("inspector.readOnlyBanner")}
+          </div>
+        )}
         <div className="flex min-h-[160px] flex-[2] flex-col border-b p-3">
           <SqlEditor
             value={sql}

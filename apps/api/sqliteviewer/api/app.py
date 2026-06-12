@@ -14,7 +14,11 @@ from sqliteviewer.services.introspect import DatabaseError
 from sqliteviewer.services.schema_events import SchemaEventBus, SchemaMonitor
 
 
-def create_app(databases: dict[str, str] | None = None) -> FastAPI:
+def create_app(
+    databases: dict[str, str] | None = None,
+    *,
+    readonly: bool = False,
+) -> FastAPI:
     registry = dict(databases) if databases else {}
 
     @asynccontextmanager
@@ -33,6 +37,7 @@ def create_app(databases: dict[str, str] | None = None) -> FastAPI:
 
     app = FastAPI(title="sqliteviewer", version="0.1.0", lifespan=lifespan)
     app.state.databases = registry
+    app.state.readonly = readonly
 
     app.add_middleware(
         CORSMiddleware,

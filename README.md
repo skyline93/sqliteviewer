@@ -128,7 +128,7 @@ sqlite-viewer/
 - Multi-database support with header dropdown switcher
 - Automatic schema refresh via SSE when database structure changes externally
 - Light / dark theme
-- Read-only — no data editing
+- SQL inspector — run queries, DML (INSERT/UPDATE/DELETE), and DDL (CREATE/ALTER/DROP)
 
 ## CLI options
 
@@ -139,18 +139,19 @@ sqlite-viewer/
 | `--port` | Bind port (default `8000`) |
 | `--api-only` | Serve API at `/` only (for frontend dev) |
 | `--open` | Open browser when web UI is available |
+| `--read-only` | Disable SQL write operations (INSERT, UPDATE, DELETE, DDL) |
 
 ## API
 
 When using the default combined server, all endpoints are under the `/api` prefix.
 
-- `GET /api/health` — returns registered databases and `default_db_id`
+- `GET /api/health` — returns registered databases, `default_db_id`, and `readonly` flag
 - `GET /api/tables?db_id={id}&include_virtual=false`
 - `GET /api/schema/{table_name}?db_id={id}`
 - `GET /api/er-diagram?db_id={id}&include_virtual=false`
 - `GET /api/schema-version?db_id={id}` — schema fingerprint for change detection
 - `GET /api/schema-events?db_id={id}` — SSE stream (`connected`, `schema_changed`)
-- `POST /api/query?db_id={id}` — body: `{ "sql": "...", "limit": 1000 }`
+- `POST /api/query?db_id={id}` — body: `{ "sql": "...", "limit": 1000 }` (returns `kind: "result_set"` or `kind: "mutation"`)
 
 With `--api-only`, the same routes are available without the `/api` prefix (e.g. `GET /health`).
 

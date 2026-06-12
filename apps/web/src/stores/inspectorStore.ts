@@ -4,6 +4,7 @@ import { translateError } from "@/i18n/errorMessages";
 import type { QueryResponse } from "@sqliteviewer/api-types";
 
 const IDENTIFIER_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
+const DDL_START = new Set(["CREATE", "ALTER", "DROP"]);
 
 function quoteIdentifier(name: string): string {
   if (!IDENTIFIER_RE.test(name)) {
@@ -14,6 +15,14 @@ function quoteIdentifier(name: string): string {
 
 export function defaultTableSql(tableName: string): string {
   return `select * from ${quoteIdentifier(tableName)} limit 100;`;
+}
+
+function isDdlMutation(sql: string, result: QueryResponse): boolean {
+  if (result.kind !== "mutation") {
+    return false;
+  }
+  const firstToken = sql.trim().split(/\s+/, 1)[0]?.toUpperCase() ?? "";
+  return DDL_START.has(firstToken);
 }
 
 interface InspectorState {
@@ -69,6 +78,10 @@ export const useInspectorStore = create<InspectorState>((set, get) => ({
     try {
       const result = await api.query({ sql, limit: defaultLimit });
       set({ result, loading: false });
+      if (isDdlMutation(sql, result)) {
+        const { useDbStore } = await import("@/stores/dbStore");
+        await useDbStore.getState().refreshSchema();
+      }
     } catch (err) {
       set({ error: queryErrorMessage(err), result: null, loading: false });
     }

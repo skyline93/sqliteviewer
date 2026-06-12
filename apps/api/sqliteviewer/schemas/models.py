@@ -122,11 +122,14 @@ class QueryRequest(BaseModel):
 
 
 class QueryResponse(BaseModel):
-    columns: list[str]
-    rows: list[dict[str, Any]]
-    row_count: int
-    truncated: bool
+    kind: Literal["result_set", "mutation"]
     execution_ms: float
+    columns: list[str] = Field(default_factory=list)
+    rows: list[dict[str, Any]] = Field(default_factory=list)
+    row_count: int = 0
+    truncated: bool = False
+    rows_affected: int | None = None
+    last_insert_rowid: int | None = None
 
 
 class SchemaVersionResponse(BaseModel):
